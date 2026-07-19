@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xvrware</title>
+    <style>
+        :root {
+            --bg-deep: #050508;
+            --bg-panel: #0d0d14;
+            --bg-input: #141420;
+            --accent: #a855f7;
+            --accent-glow: rgba(168, 85, 247, 0.2);
+            --border: #221c38;
+            --border-glow: #3b2d61;
+            --text-main: #f3e8ff;
+            --text-desc: #7e7e9a;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .dashboard {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+        }
+        header {
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 25px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header p {
+            margin: 0;
+            color: var(--text-desc);
+            font-size: 14px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        .card {
+            background: rgba(20, 20, 32, 0.4);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .card:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+        .card h2 {
+            margin: 0 0 20px;
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(147, 51, 234, 0.05);
+        }
+        .form-group:last-child { border-bottom: none; }
+        .label-block { display: flex; flex-direction: column; max-width: 65%; }
+        label { font-size: 14px; font-weight: 600; }
+        .desc { font-size: 12px; color: var(--text-desc); line-height: 1.4; }
+        input, select {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            width: 140px;
+        }
+        input:focus, select:focus { border-color: var(--accent); }
+        .switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            transition: .2s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px;
+            background: #4c3e75; transition: .2s; border-radius: 50%;
+        }
+        input:checked + .slider { background: rgba(168, 85, 247, 0.15); border-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(22px); background: var(--accent); }
+        .btn-wrapper { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .action-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+            color: #fff;
+            border: none;
+            padding: 18px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: filter .2s;
+        }
+        .action-btn:hover { filter: brightness(1.1); }
+        #notification { font-size: 13px; font-weight: 700; color: #d8b4fe; opacity: 0; transition: opacity .3s; min-height: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <header>
+        <h1>xvrware</h1>
+        <p>Engine Compiler Platform & Unified Code Configuration Interface</p>
+    </header>
+
+    <div class="grid">
+        <!-- AIMBOT SETTINGS -->
+        <div class="card">
+            <h2><span>✦</span> Aimbot Settings</h2>
+            <div class="form-group">
+                <div class="label-block"><label>Active Lock</label><span class="desc">Enables or disables camera locking.</span></div>
+                <label class="switch"><input type="checkbox" id="aimbot_active" checked><span class="slider"></span></label>
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Activation Keybind</label><span class="desc">Keybind monitored to trigger track loop.</span></div>
+                <input type="text" id="aimbot_keybind" value="J" maxlength="1">
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Snappiness</label><span class="desc">Camera interpolation speed factor.</span></div>
+                <input type="number" id="aimbot_snappiness" value="0.0085" step="0.0005">
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Sticky Tracking</label><span class="desc">Maintains current target focus until key release.</span></div>
+                <label class="switch"><input type="checkbox" id="aimbot_sticky" checked><span class="slider"></span></label>
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Wall Check</label><span class="desc">Validates object geometric visibility.</span></div>
+                <label class="switch"><input type="checkbox" id="aimbot_wallcheck" checked><span class="slider"></span></label>
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Aimbot Jump Factor</label><span class="desc">Offset applied when target jumps.</span></div>
+                <input type="number" id="aimbot_offset_jump" value="8.234" step="0.01">
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Aimbot Fall Factor</label><span class="desc">Offset applied when target falls.</span></div>
+                <input type="number" id="aimbot_offset_fall" value="0.255" step="0.005">
+            </div>
+        </div>
+
+        <!-- SILENT AIM SETTINGS -->
+        <div class="card">
+            <h2><span>✦</span> Silent Aim Settings</h2>
+            <div class="form-group">
+                <div class="label-block"><label>Active</label><span class="desc">Master toggle hook override status flag.</span></div>
+                <label class="switch"><input type="checkbox" id="silent_active" checked><span class="slider"></span></label>
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Acquisition Mode Type</label><span class="desc">Target validation tracking algorithm routine.</span></div>
+                <select id="silent_type">
+                    <option value="Target" selected>Target</option>
+                    <option value="Fov">Fov</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Predictions</label><span class="desc">Vector coordinate forecasting multiplier.</span></div>
+                <input type="number" id="silent_predictions" value="0.125" step="0.005">
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Wall Check</label><span class="desc">Filters target structural visibility variables.</span></div>
+                <label class="switch"><input type="checkbox" id="silent_wallcheck"><span class="slider"></span></label>
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>FOV Radius</label><span class="desc">Maximum screen radius allocation window.</span></div>
+                <input type="number" id="silent_radius" value="100">
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Silent Jump Vector</label><span class="desc">Offset calibration applied when target jumps.</span></div>
+                <input type="number" id="silent_offset_jump" value="0.0145" step="0.0005">
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Silent Fall Vector</label><span class="desc">Offset calibration applied when target falls.</span></div>
+                <input type="number" id="silent_offset_fall" value="0.144" step="0.005">
+            </div>
+        </div>
+
+        <!-- TRIGGERBOT SETTINGS -->
+        <div class="card">
+            <h2><span>✦</span> Triggerbot Settings</h2>
+            <div class="form-group">
+                <div class="label-block"><label>Enabled</label><span class="desc">Automated fire sequence activation status.</span></div>
+                <label class="switch"><input type="checkbox" id="trigger_enabled" checked><span class="slider"></span></label>
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Hit Chance (%)</label><span class="desc">Probability validation rate before simulation click.</span></div>
+                <input type="number" id="trigger_hitchance" value="65" min="1" max="100">
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Execution Delay</label><span class="desc">Internal system lag factor applied prior to action.</span></div>
+                <input type="number" id="trigger_delay" value="0.0015" step="0.0001">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span>✦</span> Advanced State Filters</h2>
+            <div class="form-group">
+                <div class="label-block"><label>Self Knock Check</label><span class="desc">Bypasses processes entirely if local character drops down.</span></div>
+                <label class="switch"><input type="checkbox" id="check_knock" checked><span class="slider"></span></label>
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Death Check</label><span class="desc">Terminates system tracking threads if local entity dies.</span></div>
+                <label class="switch"><input type="checkbox" id="check_death" checked><span class="slider"></span></label>
+            </div>
+            <div class="form-group">
+                <div class="label-block"><label>Camera Check</label><span class="desc">Aimbot <b>only locks</b> in First Person or Shift-Locked views.</span></div>
+                <label class="switch"><input type="checkbox" id="check_camera" checked><span class="slider"></span></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-wrapper">
+        <button class="action-btn" onclick="compileAndCopyOutput()">Compile Framework & Copy Script</button>
+        <div id="notification"></div>
+    </div>
+</div>
+
+<script>
+function compileAndCopyOutput() {
+    const f = (id) => document.getElementById(id).value;
+    const c = (id) => document.getElementById(id).checked;
+
+    const finalLuauScript = `--// xvrware Optimized Engine Framework Config
+local Config = {
+    ["AimBot"] = {
+        ["Active"] = ${c('aimbot_active')},
+        ["Keybind"] = "${f('aimbot_keybind').toUpperCase() || "J"}",
+        ["Mode"] = "Hold",
+        ["Predictions"] = 0.125,
+        ["Snappiness"] = ${parseFloat(f('aimbot_snappiness')) || 0.0085},
+        ["Sticky"] = ${c('aimbot_sticky')},
+        ["WallCheck"] = ${c('aimbot_wallcheck')},
+        ["Selection"] = {"Head", "UpperTorso", "LeftUpperArm", "RightUpperArm"},
+        ["CameraModes"] = { ["ShiftLocked"] = true, ["FirstPerson"] = true, ["StrictEnforced"] = ${c('check_camera')} }
+    },
+    ["Silent"] = {
+        ["Active"] = ${c('silent_active')},
+        ["Type"] = "${f('silent_type')}",
+        ["Predictions"] = ${parseFloat(f('silent_predictions')) || 0.125},
+        ["WallCheck"] = ${c('silent_wallcheck')},
+        ["Selection"] = {"Head", "UpperTorso", "LowerTorso", "HumanoidRootPart"},
+        ["Redirection"] = true,
+        ["Fov"] = { ["Radius"] = ${parseInt(f('silent_radius')) || 100} }
+    },
+    ["TriggerBot"] = {
+        ["Enabled"] = ${c('trigger_enabled')},
+        ["Delay"] = ${parseFloat(f('trigger_delay')) || 0.0015},
+        ["HitChance"] = ${parseInt(f('trigger_hitchance')) || 65},
+        ["Mode"] = "Hold",
+        ["Selection"] = {"Head", "UpperTorso", "HumanoidRootPart"}
+    },
+    ["SilentOffsets"] = { ["Jump"] = ${parseFloat(f('silent_offset_jump')) || 0.0145}, ["Fall"] = ${parseFloat(f('silent_offset_fall')) || 0.144} },
+    ["AimbotOffsets"] = { ["Active"] = true, ["Jump"] = ${parseFloat(f('aimbot_offset_jump')) || 8.234}, ["Fall"] = ${parseFloat(f('aimbot_offset_fall')) || 0.255} },
+    ["SelfChecks"] = { ["KnockCheck"] = ${c('check_knock')}, ["DeathCheck"] = ${c('check_death')} }
+}
+
+local Players, Workspace, RunService, UserInputService = game:GetService("Players"), game:GetService("Workspace"), game:GetService("RunService"), game:GetService("UserInputService")
+local LocalPlayer, Camera, Mouse = Players.LocalPlayer, Workspace.CurrentCamera, LocalPlayer:GetMouse()
+local AimbotKeyDown, TriggerbotKeyDown = false, false
+
+local function CheckSelfState()
+    if Config.SelfChecks.DeathCheck and (not LocalPlayer.Character or not LocalPlayer.Character:FindFirstChild("Humanoid") or LocalPlayer.Character.Humanoid.Health <= 0) then return false end
+    if Config.SelfChecks.KnockCheck and (LocalPlayer.Character:FindFirstChild("KO") or LocalPlayer.Character:FindFirstChild("Knocked")) then return false end
+    return true
+end
+
+local function VerifyCameraValidation()
+    if not Config.AimBot.CameraModes.StrictEnforced then return true end
+    return ((Camera.Focus.Position - Camera.CFrame.Position).Magnitude < 1.0) or (UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter)
+end
+
+local function IsAlive(P) return P and P.Character and P.Character:FindFirstChild("Humanoid") and P.Character.Humanoid.Health > 0 end
+
+local function CheckWall(Origin, TargetPart)
+    local RayParams = RaycastParams.new()
+    RayParams.FilterType = Enum.RaycastFilterType.Exclude
+    RayParams.FilterDescendantsInstances = {LocalPlayer.Character, Camera}
+    local Result = Workspace:Raycast(Origin, (TargetPart.Position - Origin).Unit * 1000, RayParams)
+    return Result and Result.Instance:IsDescendantOf(TargetPart.Parent) or false
+end
+
+local function GetSilentTarget()
+    if not Config.Silent.Active or not CheckSelfState() then return nil, nil end
+    local Target, TargetPart, MousePos, MaxDistance = nil, nil, UserInputService:GetMouseLocation(), Config.Silent.Fov.Radius
+    for _, Player in ipairs(Players:GetPlayers()) do
+        if Player ~= LocalPlayer and IsAlive(Player) then
+            for _, PartName in ipairs(Config.Silent.Selection) do
+                local Part = Player.Character:FindFirstChild(PartName)
+                if Part then
+                    local ScreenPos, OnScreen = Camera:WorldToViewportPoint(Part.Position)
+                    if OnScreen then
+                        if Config.Silent.WallCheck and not CheckWall(Camera.CFrame.Position, Part) then continue end
+                        local Distance = (Vector2.new(ScreenPos.X, ScreenPos.Y) - MousePos).Magnitude
+                        if Distance < MaxDistance then MaxDistance = Distance; Target = Player; TargetPart = Part end
+                    end
+                end
+            end
+        end
+    end
+    if Target and TargetPart then
+        local Pos, Hum = TargetPart.Position, Target.Character:FindFirstChildOfClass("Humanoid")
+        if Hum then
+            if Hum.MoveDirection.Magnitude > 0 and Hum.Jump then Pos = Pos + Vector3.new(0, Config.SilentOffsets.Jump, 0)
+            elseif TargetPart.AssemblyLinearVelocity.Y < -5 then Pos = Pos - Vector3.new(0, Config.SilentOffsets.Fall, 0) end
+        end
+        return TargetPart, Pos + (TargetPart.AssemblyLinearVelocity * Config.Silent.Predictions)
+    end
+    return nil, nil
+end
+
+local function GetAimbotTarget()
+    if not Config.AimBot.Active or not CheckSelfState() or not VerifyCameraValidation() then return nil end
+    local TargetPart, MousePos, MaxDistance = nil, UserInputService:GetMouseLocation(), 10000
+    for _, Player in ipairs(Players:GetPlayers()) do
+        if Player ~= LocalPlayer and IsAlive(Player) then
+            for _, PartName in ipairs(Config.AimBot.Selection) do
+                local Part = Player.Character:FindFirstChild(PartName)
+                if Part then
+                    local ScreenPos, OnScreen = Camera:WorldToViewportPoint(Part.Position)
+                    if OnScreen then
+                        if Config.AimBot.WallCheck and not CheckWall(Camera.CFrame.Position, Part) then continue end
+                        local Distance = (Vector2.new(ScreenPos.X, ScreenPos.Y) - MousePos).Magnitude
+                        if Distance < MaxDistance then MaxDistance = Distance; TargetPart = Part end
+                    end
+                end
+            end
+        end
+    end
+    return TargetPart
+end
+
+if hookmetamethod then
+    local OldIndex; OldIndex = hookmetamethod(game, "__index", function(Self, Key)
+        if not checkcaller or not checkcaller() then
+            if Self == Mouse and Config.Silent.Active and Config.Silent.Redirection and CheckSelfState() then
+                local Part, PredictedPos = GetSilentTarget()
+                if Part and PredictedPos then
+                    if Key == "Hit" then return CFrame.new(PredictedPos) elseif Key == "Target" then return Part end
+                end
+            end
+        end
+        return OldIndex(Self, Key)
+    end)
+    local OldNamecall; OldNamecall = hookmetamethod(game, "__namecall", function(Self, ...)
+        local Method = getnamecallmethod()
+        local Args = {...}
+        if (not checkcaller or not checkcaller()) and Self == Workspace and Method == "Raycast" and Config.Silent.Active and CheckSelfState() then
+            local Part, PredictedPos = GetSilentTarget()
+            if Part and PredictedPos then
+                Args = (PredictedPos - Args).Unit * 1000
+                return OldNamecall(Self, unpack(Args))
+            end
+        end
+        return OldNamecall(Self, ...)
+    end)
+end
+
+RunService.RenderStepped:Connect(function()
+    if not Config.AimBot.Active or not AimbotKeyDown or not CheckSelfState() or not VerifyCameraValidation() then return end
+    local LockedPart = GetAimbotTarget()
+    if LockedPart then
+        local TargetPosition = LockedPart.Position
+        if LockedPart.AssemblyLinearVelocity.Y > 5 then TargetPosition = TargetPosition + Vector3.new(0, Config.AimbotOffsets.Jump, 0)
+        elseif LockedPart.AssemblyLinearVelocity.Y < -5 then TargetPosition = TargetPosition - Vector3.new(0, Config.AimbotOffsets.Fall, 0) end
+        Camera.CFrame = Camera.CFrame:Lerp(CFrame.new(Camera.CFrame.Position, TargetPosition), Config.AimBot.Snappiness)
+    end
+end)
+
+UserInputService.InputBegan:Connect(function(I, P)
+    if P then return end
+    if I.KeyCode.Name == Config.AimBot.Keybind then AimbotKeyDown = true end
+    if I.KeyCode.Name == Config.TriggerBot.Keybind then TriggerbotKeyDown = true end
+end)
+UserInputService.InputEnded:Connect(function(I)
+    if I.KeyCode.Name == Config.AimBot.Keybind then AimbotKeyDown = false end
+    if I.KeyCode.Name == Config.TriggerBot.Keybind then TriggerbotKeyDown = false end
+end)
+`;
+
+    navigator.clipboard.writeText(finalLuauScript).then(() => {
+        const notify = document.getElementById('notification');
+        notify.innerText = "✓ XVRWARE MODULE COMPILED AND COPIED SUCCESSFULLY";
+        notify.style.opacity = "1";
+        setTimeout(() => { notify.style.opacity = "0"; }, 3500);
+    }).catch(() => {
+        alert("Clipboard error. Copy failed.");
+    });
+}
+</script>
+</body>
+</html>
